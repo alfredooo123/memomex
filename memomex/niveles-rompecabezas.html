@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección de Niveles - Rompecabezas - Memo-Méx</title>
+    <script src="traducciones.js"></script>
+    <script src="global-traducttor.js" defer></script>
+    <script src="audio-manager.js" defer></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: #8b5a2b;
+            background-image: radial-gradient(#a0522d 15%, transparent 16%), radial-gradient(#6b4226 15%, transparent 16%);
+            background-size: 60px 60px;
+        }
+
+        .contenedor-niveles {
+            width: 100%;
+            max-width: 950px;
+            background-color: #d7c4b7;
+            border: 4px solid #3d2314;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        h2 { color: #3d2314; margin-top: 0; }
+
+        .rejilla-niveles {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tarjeta-nivel {
+            background: #c4ad9d;
+            border: 3px solid #7a5c49;
+            border-radius: 6px;
+            width: 200px;
+            padding: 15px;
+            text-decoration: none;
+            color: #3d2314;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .tarjeta-nivel:hover:not(.bloqueado) {
+            transform: translateY(-5px);
+            background: #b59c8c;
+        }
+
+        .tarjeta-nivel.bloqueado {
+            background: #a89a90;
+            border-color: #7d7068;
+            color: #665c55;
+            cursor: not-allowed;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .btn-regresar {
+            display: inline-block;
+            margin-top: 30px;
+            color: #fff;
+            text-decoration: none;
+            background: #5c341d;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bold;
+            border: 1px solid #7a4627;
+        }
+
+        .btn-reiniciar {
+            background: #a4243b;
+            border: 1px solid #6c1523;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor-niveles">
+        <h2 data-i18n="tituloNiveles">Selecciona un Nivel - Rompecabezas</h2>
+        
+        <div class="rejilla-niveles">
+            <a href="rompecabezas.html" class="tarjeta-nivel">
+                <span>Nivel 1 ⭐</span>
+                <span data-i18n="nivel1">🧩 Grito de Dolores</span>
+                <span style="font-size: 0.8rem; color: #2e5233;">(1810)</span>
+            </a>
+
+            <a href="rompecabezas-nivel2.html" id="linkNivel2" class="tarjeta-nivel bloqueado">
+                <span>Nivel 2 🔒</span>
+                <span data-i18n="nivel2">🧩 Constitución de 1824</span>
+                <span style="font-size: 0.8rem; color: #665c55;">Completa el Nivel 1</span>
+            </a>
+
+            <a href="rompecabezas-nivel3.html" id="linkNivel3" class="tarjeta-nivel bloqueado">
+                <span>Nivel 3 🔒</span>
+                <span data-i18n="nivel3">🧩 Consumación Independencia</span>
+                <span style="font-size: 0.8rem; color: #665c55;">Completa el Nivel 2</span>
+            </a>
+
+            <a href="rompecabezas-nivel4.html" id="linkNivel4" class="tarjeta-nivel bloqueado">
+                <span>Nivel 4 🔒</span>
+                <span data-i18n="nivel4">🧩 México Moderno</span>
+                <span style="font-size: 0.8rem; color: #665c55;">Completa el Nivel 3</span>
+            </a>
+        </div>
+
+        <br>
+        <a href="elegir modo.html" class="btn-regresar" data-i18n="btnVolver">← Volver al Menú de Modos</a>
+        <button onclick="reiniciarProgreso()" class="btn-regresar btn-reiniciar" data-i18n="btnReiniciar">🔄 Reiniciar Progreso</button>
+    </div>
+
+    <script>
+        const n1 = localStorage.getItem('nivel1_completado') === "true";
+        const n2 = localStorage.getItem('nivel2_completado') === "true";
+        const n3 = localStorage.getItem('nivel3_completado') === "true";
+        const idiomaActual = localStorage.getItem('idioma_app') || 'es';
+
+        if (!n1) {
+            localStorage.removeItem('nivel2_completado');
+            localStorage.removeItem('nivel3_completado');
+            localStorage.removeItem('nivel4_completado');
+        } else {
+            const l2 = document.getElementById('linkNivel2');
+            l2.classList.remove('bloqueado');
+            const txtDisponible = idiomaActual === 'en' ? 'Available!' : '¡Disponible!';
+            const txtNivel2 = idiomaActual === 'en' ? 'Constitution of 1824' : 'Constitución de 1824';
+            l2.innerHTML = `<span>Nivel 2 ⭐</span><span>🧩 ${txtNivel2}</span><span style="font-size: 0.8rem; color: #2e5233; font-weight: bold;">${txtDisponible}</span>`;
+        }
+
+        if (n1 && n2) {
+            const l3 = document.getElementById('linkNivel3');
+            l3.classList.remove('bloqueado');
+            const txtDisponible = idiomaActual === 'en' ? 'Available!' : '¡Disponible!';
+            const txtNivel3 = idiomaActual === 'en' ? 'Consolidation of Independence' : 'Consumación Independencia';
+            l3.innerHTML = `<span>Nivel 3 ⭐</span><span>🧩 ${txtNivel3}</span><span style="font-size: 0.8rem; color: #2e5233; font-weight: bold;">${txtDisponible}</span>`;
+        }
+
+        if (n1 && n2 && n3) {
+            const l4 = document.getElementById('linkNivel4');
+            l4.classList.remove('bloqueado');
+            const txtDisponible = idiomaActual === 'en' ? 'Available!' : '¡Disponible!';
+            const txtNivel4 = idiomaActual === 'en' ? 'Modern Mexico' : 'México Moderno';
+            l4.innerHTML = `<span>Nivel 4 ⭐</span><span>🧩 ${txtNivel4}</span><span style="font-size: 0.8rem; color: #2e5233; font-weight: bold;">${txtDisponible}</span>`;
+        }
+
+        function reiniciarProgreso() {
+            const mensaje = idiomaActual === 'en' ? "Do you want to reset all your level progress?" : "¿Deseas reiniciar todo tu progreso de los niveles?";
+            if (confirm(mensaje)) {
+                localStorage.clear();
+                location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
