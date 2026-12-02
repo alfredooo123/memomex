@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memo-Méx - Créditos</title>
+    <script src="traducciones.js"></script>
+    <script src="global-traducttor.js" defer></script>
+    <script src="audio-manager.js" defer></script>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+        }
+
+        .ventana {
+            width: 100%;
+            max-width: 500px;
+            height: 90vh;
+            border: 3px solid #333;
+            background-color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .btn-cerrar {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            border: 1px solid #333;
+            background: #fff;
+            padding: 2px 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            color: #000;
+        }
+
+        .titulo-creditos {
+            font-size: 2rem;
+            margin: 0;
+            color: #333;
+        }
+
+        .contenido-creditos {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .credito-item {
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .nombre {
+            font-weight: bold;
+            color: #222;
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            text-transform: capitalize;
+        }
+
+        .rol {
+            color: #666;
+            font-style: italic;
+        }
+
+        .pie-espacio {
+            font-size: 0.9rem;
+            color: #888;
+        }
+    </style> 
+</head>  
+<body>
+
+    <div class="ventana">
+        <a href="juego.html" class="btn-cerrar">x</a>
+        <h1 class="titulo-creditos">Créditos</h1>
+
+        <div class="contenido-creditos">
+            <div class="credito-item">
+                <span class="nombre">Luis Andrés Flores Ruiz</span>
+                <span class="rol">Diseñador</span>
+            </div>
+
+            <div class="credito-item">
+                <span class="nombre">José Alfredo Ornelas Mendoza</span>
+                <span class="rol">Programador</span>
+            </div>
+        </div>
+
+        <div class="pie-espacio">
+            Memo-Méx 🇲🇽
+        </div>
+    </div>
+
+</body>
+</html>
